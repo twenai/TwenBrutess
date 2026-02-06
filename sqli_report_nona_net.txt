@@ -1,0 +1,38 @@
+Non-destructive SQLi Detection Report
+Target scanned at: 2026-02-06 20:56:35
+
+Endpoint: https://nona.net/?id=1
+  Baseline status: 200  len: 20183
+    Test single_quote: payload=1' status=200 len=20183 diff=0 indication=False
+    Test double_quote: payload=1" status=200 len=20183 diff=0 indication=False
+    Test or_true: payload=1 OR 1=1 status=200 len=20183 diff=0 indication=False
+    Test or_true_str: payload=' OR '1'='1 status=200 len=20183 diff=0 indication=False
+
+Endpoint: https://nona.net/?page=1
+  Baseline status: 200  len: 20183
+    Test single_quote: payload=1' status=200 len=20183 diff=0 indication=False
+    Test double_quote: payload=1" status=200 len=20183 diff=0 indication=False
+    Test or_true: payload=1 OR 1=1 status=200 len=20183 diff=0 indication=False
+    Test or_true_str: payload=' OR '1'='1 status=200 len=20183 diff=0 indication=False
+
+Endpoint: https://nona.net/?search=1
+  Baseline status: 200  len: 20183
+    Test single_quote: payload=1' status=200 len=20183 diff=0 indication=False
+    Test double_quote: payload=1" status=200 len=20183 diff=0 indication=False
+    Test or_true: payload=1 OR 1=1 status=200 len=20183 diff=0 indication=False
+    Test or_true_str: payload=' OR '1'='1 status=200 len=20183 diff=0 indication=False
+
+Endpoint: https://nona.net/index.php?id=1
+  Baseline status: 200  len: 20183
+    Test single_quote: payload=1' status=200 len=20183 diff=0 indication=False
+    Test double_quote: payload=1" status=200 len=20183 diff=0 indication=False
+    Test or_true: payload=1 OR 1=1 status=200 len=20183 diff=0 indication=False
+    Test or_true_str: payload=' OR '1'='1 status=200 len=20183 diff=0 indication=False
+
+Endpoint: https://nona.net/product.php?id=1
+  Baseline status: 200  len: 20183
+    Test single_quote: payload=1' status=200 len=20183 diff=0 indication=False
+    Test double_quote: payload=1" status=200 len=20183 diff=0 indication=False
+    Test or_true: payload=1 OR 1=1 status=200 len=20183 diff=0 indication=False
+    Test or_true_str: payload=' OR '1'='1 status=200 len=20183 diff=0 indication=False
+

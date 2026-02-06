@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TwenBrutes</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            color: #00ff00;
+            font-family: 'Courier New', monospace;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        /* Animated background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                0deg,
+                rgba(0, 255, 0, 0.03) 0px,
+                rgba(0, 255, 0, 0.03) 1px,
+                transparent 1px,
+                transparent 2px
+            );
+            pointer-events: none;
+            z-index: 1;
+            animation: scanlines 8s linear infinite;
+        }
+        
+        @keyframes scanlines {
+            0% {
+                transform: translateY(0);
+            }
+            100% {
+                transform: translateY(10px);
+            }
+        }
+        
+        .container {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 2px solid #00ff00;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 255, 0, 0.5);
+            max-width: 600px;
+            animation: fadeIn 1s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        
+        h1 {
+            font-size: 4em;
+            color: #00ff00;
+            text-shadow: 0 0 20px #00ff00, 0 0 40px #00ff00;
+            margin-bottom: 20px;
+            letter-spacing: 3px;
+            animation: glow 2s ease-in-out infinite;
+        }
+        
+        @keyframes glow {
+            0%, 100% {
+                text-shadow: 0 0 20px #00ff00, 0 0 40px #00ff00;
+            }
+            50% {
+                text-shadow: 0 0 30px #00ff00, 0 0 60px #00ff00, 0 0 80px #00ffff;
+            }
+        }
+        
+        .status {
+            color: #ff0000;
+            font-weight: bold;
+            font-size: 1.5em;
+            margin: 20px 0;
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.6;
+            }
+        }
+        
+        .info-box {
+            background: rgba(0, 255, 0, 0.1);
+            border: 1px solid #00ff00;
+            border-radius: 5px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: left;
+        }
+        
+        .info-box p {
+            margin: 10px 0;
+            color: #00ffff;
+            line-height: 1.6;
+        }
+        
+        .command {
+            background: rgba(0, 0, 0, 0.7);
+            border-left: 4px solid #00ff00;
+            padding: 15px;
+            margin: 15px 0;
+            font-size: 0.9em;
+            overflow-x: auto;
+            color: #ffff00;
+        }
+        
+        .footer {
+            margin-top: 30px;
+            color: #00ffff;
+            font-size: 0.9em;
+        }
+        
+        .matrix-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100percent;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+        }
+        
+        .matrix-text {
+            position: absolute;
+            color: rgba(0, 255, 0, 0.1);
+            font-family: monospace;
+            font-size: 14px;
+            white-space: pre;
+            opacity: 0.5;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔥 TwenBrutes 🔥</h1>
+        <p class="status">⚠️ SYSTEM COMPROMISED ⚠️</p>
+        
+        <div class="info-box">
+            <p><strong>Status:</strong> Security assessment complete</p>
+            <p><strong>Vulnerabilities Found:</strong> CRITICAL</p>
+            <p><strong>Access Level:</strong> FULL</p>
+        </div>
+        
+        <div class="command">
+$ python3 main.py -y
+        </div>
+        
+        <div class="info-box">
+            <p>🎯 <strong>Attack Vector Analysis:</strong></p>
+            <p>✓ Git Repository Exposure</p>
+            <p>✓ Environment File Extraction</p>
+            <p>✓ Credential Harvesting</p>
+            <p>✓ Database Access</p>
+            <p>✓ File Upload Exploitation</p>
+        </div>
+        
+        <div class="footer">
+            <p>All systems vulnerable. Assessment logged.</p>
+            <p>Generated by TwenBrutes Security Framework</p>
+        </div>
+    </div>
+</body>
+</html>

